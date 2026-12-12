@@ -1,5 +1,18 @@
 var channelHandlers = {}
+function uint8ArrayToString(input) {
+    var result = "";
+    for (var i = 0; i < input.length; i++) {
+        result += String.fromCharCode(input[i]);
+    }
+    return result;
+}
 
+function simPostMessage(msg) {
+    var frame = document.getElementById("simframe");
+    if (frame && frame.contentWindow) {
+        frame.contentWindow.postMessage(msg, "*");
+    }
+}
 function addSimMessageHandler(channel, handler) {
     channelHandlers[channel] = handler;
 }
